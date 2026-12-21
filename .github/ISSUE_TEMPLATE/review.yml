@@ -1,0 +1,60 @@
+name: 名单审核或申诉 / Review or appeal
+description: 申请添加、移除或更正一个账号。Request an addition, removal or correction.
+title: "[Review] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **公开提交，附件也会公开。This report and its attachments are public.**
+        [阅读提交指南 / Read the guide](https://github.com/MIT-NC/guard-denylist#readme)
+        请勿上传敏感材料。若无法安全公开，只说明证据类型。
+        Do not upload sensitive material. If unsafe to publish, describe only the type of evidence.
+  - type: dropdown
+    id: action
+    attributes:
+      label: 操作 / Action
+      options:
+        - 添加 / Add
+        - 申诉或移除 / Appeal or remove
+        - 更正 / Correct
+    validations:
+      required: true
+  - type: input
+    id: account
+    attributes:
+      label: GitHub 账号链接 / Account URL
+      placeholder: https://github.com/USERNAME
+    validations:
+      required: true
+  - type: input
+    id: github-id
+    attributes:
+      label: 数字用户 ID / Numeric user ID
+      description: "https://api.github.com/users/USERNAME → id"
+    validations:
+      required: true
+  - type: textarea
+    id: facts
+    attributes:
+      label: 事实与理由 / Facts and rationale
+      description: |
+        请提供时间、时区、可核对的行为及账号归属依据。申诉请附原记录和纠错理由。
+        Include dates, time zones, what happened and how the account is linked. For appeals, link the original decision and explain the error.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 公开证据 / Public evidence
+      description: |
+        提供原始公开链接。可将脱敏图片拖到这里并逐一说明。不要提供令牌、验证码或私人信息。
+        Link public sources. Paste redacted images here with captions. Never share tokens, login codes or personal information.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 隐私检查 / Privacy check
+      options:
+        - label: 我确认所有内容都适合公开。 / I have checked that everything here is safe to share publicly.
+          required: true
